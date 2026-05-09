@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>GCash Payment</title>
+
+<script>
+function loadInfo() {
+  let plate = localStorage.getItem("plateNumber");
+  let fee = localStorage.getItem("fee");
+
+  document.getElementById("plate").textContent = plate;
+  document.getElementById("fee").textContent = "₱" + fee;
+}
+
+function confirmPayment() {
+  window.location.href = "receipt.html";
+}
+</script>
+
+<style>
+.gcash-box {
+    width: 380px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    text-align: center;
+    font-family: Arial;
+}
+
+.gcash-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #007dff;
+}
+
+.gcash-sub {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.gcash-info {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.gcash-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+    font-size: 16px;
+}
+
+.gcash-line {
+    border-top: 2px dashed black;
+    margin: 15px 0;
+}
+
+.qr-box {
+    margin: 20px 0;
+}
+
+.qr-box img {
+    width: 220px;
+    height: 220px;
+    border: 6px solid #007dff;
+    border-radius: 10px;
+}
+
+.scan-text {
+    margin-top: 10px;
+    font-size: 14px;
+    color: gray;
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 18px;
+    margin-top: 15px;
+    background-color: #007dff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.confirm-btn:hover {
+    background-color: #005ecb;
+}
+</style>
+
+</head>
+
+<body class="body" onload="loadInfo()">
+
+
+<div class="gcash-box">
+
+  <div class="gcash-title">GCash Payment</div>
+  <div class="gcash-sub">Scan QR to Pay</div>
+
+  <div class="gcash-info">
+    <div class="gcash-row">
+      <span>Plate:</span>
+      <span id="plate"></span>
+    </div>
+    <div class="gcash-row">
+      <span>Amount:</span>
+      <span id="fee"></span>
+    </div>
+  </div>
+
+  <div class="gcash-line"></div>
+
+  <div class="qr-box">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=GCASH-DEMO">
+  </div>
+
+  <div class="scan-text">Use GCash app to scan this code</div>
+
+  <button class="confirm-btn" onclick="confirmPayment()">I Have Paid</button>
+
+</div>
+
+
+</body>
+</html>

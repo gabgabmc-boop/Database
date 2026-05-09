@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="index.css">
+<title>Cash Payment</title>
+
+<script>
+function loadInfo() {
+  let fee = localStorage.getItem("fee");
+  document.getElementById("fee").textContent = "₱" + fee;
+}
+
+function confirmCash() {
+  window.location.href = "receipt.html";
+}
+</script>
+
+</head>
+
+<body class="body" onload="loadInfo()">
+
+<div class="cash-box">
+
+  <div class="cash-title">Cash Payment</div>
+  <div class="cash-sub">Insert Cash into Machine</div>
+
+  <div class="cash-info">
+    <div class="cash-row">
+      <span>Amount Due:</span>
+      <span id="fee"></span>
+    </div>
+  </div>
+
+  <div class="cash-line"></div>
+
+  <div class="cash-slot">
+    💵
+  </div>
+
+  <div class="cash-instruction">
+    Insert bills into the slot above
+  </div>
+
+  <button class="cash-btn" onclick="confirmCash()">Cash Inserted</button>
+
+</div>
+
+</body>
+</html>

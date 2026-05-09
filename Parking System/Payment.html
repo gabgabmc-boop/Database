@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+index.css
+<title>Payment</title>
+
+<script>
+function loadData() {
+  let plate = localStorage.getItem("plateNumber");
+  let slot = localStorage.getItem("slot");
+
+  document.getElementById("plate").textContent = plate;
+  document.getElementById("slot").textContent = slot;
+}
+
+function selectPayment(method) {
+  let fee = 50;
+
+  localStorage.setItem("paymentMethod", method);
+  localStorage.setItem("fee", fee);
+
+  if (method === "GCash") {
+    window.location.href = "gcash.html";
+  } 
+  else if (method === "Cash") {
+    window.location.href = "cash.html";
+  } 
+  else if (method === "Card") {
+    window.location.href = "card.html";
+  }
+}
+</script>
+
+<style>
+.payment-box {
+    width: 420px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    text-align: center;
+    font-family: Arial;
+}
+
+.payment-title {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.payment-sub {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.payment-info {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.payment-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 6px 0;
+    font-size: 16px;
+}
+
+.payment-line {
+    border-top: 2px dashed black;
+    margin: 15px 0;
+}
+
+.payment-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-buttons button {
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+}
+
+.gcash {
+    background-color: #007dff;
+}
+
+.cash {
+    background-color: #28a745;
+}
+
+.card {
+    background-color: #6f42c1;
+}
+
+.gcash:hover {
+    background-color: #005ecb;
+}
+
+.cash:hover {
+    background-color: #218838;
+}
+
+.card:hover {
+    background-color: #5936a3;
+}
+</style>
+
+</head>
+
+<body class="body" onload="loadData()">
+
+<div class="payment-box">
+
+  <div class="payment-title">Payment</div>
+  <div class="payment-sub">Select Payment Method</div>
+
+  <div class="payment-info">
+    <div class="payment-row">
+      <span>Plate:</span>
+      <span id="plate"></span>
+    </div>
+    <div class="payment-row">
+      <span>Slot:</span>
+      <span id="slot"></span>
+    </div>
+    <div class="payment-row">
+      <span>Amount:</span>
+      <span>₱50</span>
+    </div>
+  </div>
+
+  <div class="payment-line"></div>
+
+  <div class="payment-buttons">
+    <button class="gcash" onclick="selectPayment('GCash')">Pay with GCash</button>
+    <button class="cash" onclick="selectPayment('Cash')">Pay with Cash</button>
+    <button class="card" onclick="selectPayment('Card')">Pay with Card</button>
+  </div>
+
+</div>
+
+</body>
+</html>

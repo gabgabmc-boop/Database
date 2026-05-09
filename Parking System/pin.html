@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+index.css
+<title>Enter PIN</title>
+
+<script>
+function addNumber(num) {
+  let input = document.getElementById("pin");
+  if (input.value.length < 4) {
+    input.value += "•";
+    let realPin = localStorage.getItem("tempPin") || "";
+    localStorage.setItem("tempPin", realPin + num);
+  }
+}
+
+function deleteNumber() {
+  let input = document.getElementById("pin");
+  let realPin = localStorage.getItem("tempPin") || "";
+
+  input.value = input.value.slice(0, -1);
+  localStorage.setItem("tempPin", realPin.slice(0, -1));
+}
+
+function submitPin() {
+  let realPin = localStorage.getItem("tempPin") || "";
+
+  if (realPin.length !== 4) {
+    alert("Enter 4-digit PIN");
+    return;
+  }
+
+  localStorage.removeItem("tempPin");
+  window.location.href = "receipt.html";
+}
+</script>
+
+<style>
+.pin-box {
+    width: 360px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+.pin-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.pin-subtitle {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.pin-input {
+    width: 200px;
+    height: 50px;
+    font-size: 30px;
+    text-align: center;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+}
+
+.pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 10px;
+    justify-content: center;
+}
+
+.pin-pad button {
+    height: 70px;
+    font-size: 20px;
+    border-radius: 10px;
+    border: none;
+    background-color: #1976d2;
+    color: white;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.pin-pad button:hover {
+    background-color: #0d47a1;
+}
+
+.pin-pad button:active {
+    transform: scale(0.9);
+}
+
+.ok-btn {
+    background-color: #28a745;
+}
+
+.ok-btn:hover {
+    background-color: #218838;
+}
+
+.del-btn {
+    background-color: #d32f2f;
+}
+
+.del-btn:hover {
+    background-color: #9a0007;
+}
+
+.pin-footer {
+    margin-top: 15px;
+    font-size: 14px;
+    color: gray;
+}
+</style>
+
+</head>
+
+<body class="body">
+
+<div class="pin-box">
+
+  <div class="pin-title">Enter PIN</div>
+  <div class="pin-subtitle">Please enter your 4-digit PIN</div>
+
+  <input type="password" id="pin" class="pin-input" readonly>
+
+  <div class="pin-pad">
+    <button onclick="addNumber('1')">1</button>
+    <button onclick="addNumber('2')">2</button>
+    <button onclick="addNumber('3')">3</button>
+
+    <button onclick="addNumber('4')">4</button>
+    <button onclick="addNumber('5')">5</button>
+    <button onclick="addNumber('6')">6</button>
+
+    <button onclick="addNumber('7')">7</button>
+    <button onclick="addNumber('8')">8</button>
+    <button onclick="addNumber('9')">9</button>
+
+    <button class="del-btn" onclick="deleteNumber()">⌫</button>
+    <button onclick="addNumber('0')">0</button>
+    <button class="ok-btn" onclick="submitPin()">OK</button>
+  </div>
+
+  <div class="pin-footer">Secure Payment</div>
+
+</div>
+
+</body>
+</html>
+``

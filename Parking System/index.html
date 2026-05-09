@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="index.css">
+<title>Park Assist</title>
+
+<script>
+  function addCharacter(char) {
+    document.getElementById("fname").value += char;
+  }
+
+  function deleteCharacter() {
+    let input = document.getElementById("fname");
+    input.value = input.value.slice(0, -1);
+  }
+
+  function clearInput() {
+    document.getElementById("fname").value = "";
+  }
+
+  
+function submitPlate() {
+  let input = document.getElementById("fname").value;
+
+  if (input.trim() === "") {
+    alert("Please enter a license plate!");
+    return;
+  }
+
+  localStorage.setItem("plateNumber", input);
+
+  let startTime = new Date().getTime();
+  localStorage.setItem("startTime", startTime);
+
+  let slot = "Slot " + Math.floor(Math.random() * 20 + 1);
+  localStorage.setItem("slot", slot);
+
+  window.location.href = "payment.html";
+}
+
+</script>
+
+</head>
+
+<body class="body">
+
+<div class="main-box">
+
+  <div class="main-title">PARK ASSIST</div>
+  <div class="main-sub">Enter License Plate Number</div>
+
+  <input class="custom-input" type="text" id="fname" readonly>
+
+  <div class="actions">
+    <button class="submit-btn" onclick="submitPlate()">Submit</button>
+    <button class="clear-btn" onclick="clearInput()">Clear</button>
+  </div>
+
+  <div class="keyboard">
+
+    <button onclick="addCharacter('1')">1</button>
+    <button onclick="addCharacter('2')">2</button>
+    <button onclick="addCharacter('3')">3</button>
+    <button onclick="addCharacter('4')">4</button>
+    <button onclick="addCharacter('5')">5</button>
+    <button onclick="addCharacter('6')">6</button>
+    <button onclick="addCharacter('7')">7</button>
+
+    <button onclick="addCharacter('Q')">Q</button>
+    <button onclick="addCharacter('W')">W</button>
+    <button onclick="addCharacter('E')">E</button>
+    <button onclick="addCharacter('R')">R</button>
+    <button onclick="addCharacter('T')">T</button>
+    <button onclick="addCharacter('Y')">Y</button>
+    <button onclick="addCharacter('U')">U</button>
+
+    <button onclick="addCharacter('A')">A</button>
+    <button onclick="addCharacter('S')">S</button>
+    <button onclick="addCharacter('D')">D</button>
+    <button onclick="addCharacter('F')">F</button>
+    <button onclick="addCharacter('G')">G</button>
+    <button onclick="addCharacter('H')">H</button>
+    <button onclick="addCharacter('J')">J</button>
+
+    <button onclick="addCharacter('K')">K</button>
+    <button onclick="addCharacter('L')">L</button>
+    <button onclick="addCharacter('Z')">Z</button>
+    <button onclick="addCharacter('X')">X</button>
+    <button onclick="addCharacter('C')">C</button>
+    <button onclick="addCharacter('V')">V</button>
+    <button onclick="addCharacter('B')">B</button>
+
+    <button onclick="addCharacter('N')">N</button>
+    <button onclick="addCharacter('M')">M</button>
+    <button onclick="addCharacter('8')">8</button>
+    <button onclick="addCharacter('9')">9</button>
+    <button onclick="addCharacter('0')">0</button>
+    <button onclick="addCharacter('-')">-</button>
+    <button class="delete" onclick="deleteCharacter()">⌫</button>
+
+  </div>
+
+</div>
+
+
+</body>
+</html>
